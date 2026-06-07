@@ -1,0 +1,24 @@
+/Applications/Google\ Chrome.app/Contents/MacOS/Google\ Chrome --remote-debugging-port=9222 --remote-allow-origins=http://localhost:9222 --user-data-dir="/tmp/chrome_dev" --enable-features=OptimizationGuideOnDeviceModel:optimization_guide_on_device_model_execution_validation/true,PromptAPIForGeminiNano
+
+---
+
+### Why the `--user-data-dir` is necessary
+Chrome usually won't let you open a debugging port on your "main" profile if it's already running. By adding a temporary `--user-data-dir`, you are telling Chrome: *"Start a fresh, separate session that allows me to poke around in the code."*
+
+**Once that new window opens:**
+1.  Keep it open (do not minimize or close it).
+2.  Run your Python script again.
+3.  The connection error should vanish because your script can now "see" Chrome waiting on port `9222`.
+
+### How to verify it's working
+Before running your Python script, open any browser and go to:
+`http://localhost:9222/json`
+
+If you see a wall of code/text, the "bridge" is active. If you see "Site can't be reached," Chrome isn't in debugging mode yet.
+
+> **Tip:** If you're on a Mac with an M1/M2/M3 chip, ensure you've enabled the `optimization-guide-on-device-model` flag in *this new session* too, as the separate user-data-dir starts with default settings!
+
+
+Now run source venv/bin/activate
+
+uv run prompt2.py

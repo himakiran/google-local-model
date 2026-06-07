@@ -1,0 +1,9 @@
+[project]
+name = "google-local-model"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.13"
+dependencies = [
+    "pychromedevtools>=1.0.4",
+]
