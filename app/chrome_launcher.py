@@ -19,7 +19,8 @@ def _is_ready() -> bool:
 def ensure_chrome_running() -> None:
     """Launch Chrome Canary with remote-debug flags if it is not already running."""
     if _is_ready():
-        print("Chrome Canary already running on port", DEBUG_PORT)
+        print(f"Chrome Canary already running on port {DEBUG_PORT}")
+        print("\n  Open http://localhost:8000 in any browser to start chatting.\n")
         return
 
     if not os.path.exists(CHROME_CANARY):
@@ -44,6 +45,7 @@ def ensure_chrome_running() -> None:
         time.sleep(1)
         if _is_ready():
             print(f"Chrome Canary ready after {i + 1}s")
+            print("\n  Open http://localhost:8000 in any browser to start chatting.\n")
             return
 
     raise RuntimeError(

@@ -36,7 +36,7 @@ class LanguageModelAdapter:
     """
 
     _JS_POLL_RESULT = (
-        "JSON.stringify({{result: window._aiResult, error: window._aiError}})"
+        "JSON.stringify({result: window._aiResult, error: window._aiError})"
     )
 
     # -------------------------------------------------------
