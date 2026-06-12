@@ -16,9 +16,9 @@ class LanguageModelAdapter:
 
     _JS_PROBE = """
     JSON.stringify({
-        hasWindowLM: typeof window.LanguageModel !== 'undefined',
+        hasWindowLM: typeof window !== 'undefined' && typeof window.LanguageModel !== 'undefined',
         hasAiLM:     typeof ai !== 'undefined' && typeof ai.languageModel !== 'undefined',
-        userAgent:   navigator.userAgent
+        userAgent:   typeof navigator !== 'undefined' ? navigator.userAgent : 'unknown'
     })
     """
 

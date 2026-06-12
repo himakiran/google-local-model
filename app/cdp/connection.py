@@ -20,6 +20,11 @@ class CDPConnection:
             raise CDPError("No response from Chrome (WebSocket timeout)")
         cdp = response.get("result", {})
         if cdp.get("exceptionDetails"):
-            text = cdp["exceptionDetails"].get("text", "Unknown JS error")
-            raise CDPError(f"JS exception: {text}")
+            exc = cdp["exceptionDetails"]
+            description = (
+                exc.get("exception", {}).get("description")
+                or exc.get("text")
+                or "Unknown JS error"
+            )
+            raise CDPError(f"JS exception: {description}")
         return cdp.get("result", {})
